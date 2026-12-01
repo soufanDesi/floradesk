@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="./src/output.css">
+</head>
+
+<body
+    class="min-h-screen bg-gradient-to-br from-[#e1ecdc] via-[#f7f9f5] to-[#dce9df] text-primary font-[-apple-system,BlinkMacSystemFont,Arial,sans-serif]">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 px-4 pt-4 sm:px-6">
+
+        <nav
+            class="max-w-7xl mx-auto bg-white/65 backdrop-blur-2xl border border-white/90 shadow-sm rounded-3xl px-6 py-4 flex items-center justify-between flex-wrap gap-4">
+
+            <a href="#" class="flex items-center gap-2 text-2xl font-bold tracking-tight">
+
+                <span data-lucide="sprout" class="w-10 h-10 p-2 bg-primary text-white rounded-xl"
+                    aria-hidden="true"></span>
+
+                FloraDesk
+
+            </a>
+
+            <ul class="flex items-center flex-wrap gap-2 text-sm font-medium">
+
+                <li>
+                    <a href="#dashboard"
+                        class="block px-4 py-2 rounded-full hover:bg-white/90 transition-all duration-300">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#inventaire"
+                        class="block px-4 py-2 rounded-full hover:bg-white/90 transition-all duration-300">
+                        Inventaire
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#meteo" class="block px-4 py-2 rounded-full hover:bg-white/90 transition-all duration-300">
+                        Météo
+                    </a>
+                </li>
+
+            </ul>
+
+            <button id="add-plant" type="button"
+                class="flex items-center gap-2 bg-primary text-white px-5 py-3 rounded-full text-sm font-medium cursor-pointer shadow-md hover:bg-secondary hover:shadow-lg transition-all duration-300 active:scale-95">
+
+                <span data-lucide="plus" class="w-5 h-5" aria-hidden="true"></span>
+
+                Ajouter une plante
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="scroll-mt-40">
+
+            <div class="mb-8">
+
+                <p class="text-sm font-medium text-secondary mb-2">
+                    Votre espace de gestion
+                </p>
+
+                <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-primary">
+                    Tableau de bord
+                </h1>
+
+                <p class="text-muted mt-3">
+                    Vue d'ensemble de votre pépinière.
+                </p>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+                <!-- Total références -->
+                <article
+                    class="bg-white/60 backdrop-blur-xl border border-white/90 rounded-3xl p-6 shadow-sm hover:bg-white/85 hover:shadow-lg transition-all duration-300">
+
+                    <div class="flex items-center justify-between gap-3">
+
+                        <p class="text-sm font-medium text-muted">
+                            Total références
+                        </p>
+
+                        <span data-lucide="leaf" class="w-12 h-12 p-3 bg-accent/70 rounded-2xl text-secondary"
+                            aria-hidden="true"></span>
+
+                    </div>
+
+                    <p id="total-references" class="text-4xl font-semibold tracking-tight text-primary mt-5">
+                        0
+                    </p>
+
+                    <p class="text-xs text-muted mt-2">
+                        Références dans l'inventaire
+                    </p>
+
+                </article>
+
+
+                <!-- Stock total -->
+                <article
+                    class="bg-white/60 backdrop-blur-xl border border-white/90 rounded-3xl p-6 shadow-sm hover:bg-white/85 hover:shadow-lg transition-all duration-300">
+
+                    <div class="flex items-center justify-between gap-3">
+
+                        <p class="text-sm font-medium text-muted">
+                            Stock total
+                        </p>
+
+                        <span data-lucide="package" class="w-12 h-12 p-3 bg-accent/70 rounded-2xl text-secondary"
+                            aria-hidden="true"></span>
+
+                    </div>
+
+                    <p id="total-stock" class="text-4xl font-semibold tracking-tight text-primary mt-5">
+                        0
+                    </p>
+
+                    <p class="text-xs text-muted mt-2">
+                        Unités en stock
+                    </p>
+
+                </article>
+
+
+                <!-- Valeur du stock -->
+                <article
+                    class="bg-white/60 backdrop-blur-xl border border-white/90 rounded-3xl p-6 shadow-sm hover:bg-white/85 hover:shadow-lg transition-all duration-300">
+
+                    <div class="flex items-center justify-between gap-3">
+
+                        <p class="text-sm font-medium text-muted">
+                            Valeur du stock
+                        </p>
+
+                        <span data-lucide="wallet" class="w-12 h-12 p-3 bg-accent/70 rounded-2xl text-secondary"
+                            aria-hidden="true"></span>
+
+                    </div>
+
+                    <p id="total-value" class="text-4xl font-semibold tracking-tight text-primary mt-5">
+                        0 DH
+                    </p>
+
+                    <p class="text-xs text-muted mt-2">
+                        Valeur totale de l'inventaire
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Météo agricole -->
+        <section id="meteo" class="mt-8 scroll-mt-40">
+
+            <div class="bg-white/55 backdrop-blur-2xl border border-white/90 rounded-[32px] p-6 sm:p-8 shadow-sm">
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+
+                    <div>
+
+                        <h2 class="flex items-center gap-3 text-2xl font-semibold tracking-tight">
+
+                            <span data-lucide="cloud-sun" class="w-6 h-6 text-secondary" aria-hidden="true"></span>
+
+                            Météo agricole
+
+                        </h2>
+
+                        <p class="text-sm text-muted mt-2">
+                            Les conditions météorologiques de votre pépinière.
+                        </p>
+
+                    </div>
+
+                    <div class="flex items-center gap-3">
+
+                        <label for="city" class="flex items-center gap-2 text-sm text-muted">
+
+                            <span data-lucide="map-pin" class="w-4 h-4" aria-hidden="true"></span>
+
+                            Ville
+
+                        </label>
+
+                        <select id="city"
+                            class="bg-white/80 border border-white rounded-full px-5 py-3 text-sm cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all duration-300">
+
+                            <option value="Agadir">Agadir</option>
+                            <option value="Casablanca">Casablanca</option>
+                            <option value="Rabat">Rabat</option>
+                            <option value="Marrakech">Marrakech</option>
+                            <option value="Safi">Safi</option>
+                            <option value="Meknès">Meknès</option>
+                            <option value="Nador">Nador</option>
+                            <option value="Youssoufia">Youssoufia</option>
+                            <option value="Berkane">Berkane</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+
+                    <!-- Température -->
+                    <article
+                        class="bg-white/50 border border-white/90 rounded-3xl p-6 flex flex-col items-center text-center hover:bg-white/90 transition-all duration-300">
+
+                        <span data-lucide="thermometer-sun"
+                            class="w-14 h-14 p-3 bg-amber-100/70 text-amber-600 rounded-2xl mb-4"
+                            aria-hidden="true"></span>
+
+                        <p class="text-sm text-muted">Température</p>
+
+                        <p id="temperature" class="text-4xl font-semibold tracking-tight mt-2">
+                            -- °C
+                        </p>
+
+                    </article>
+
+
+                    <!-- Vent -->
+                    <article
+                        class="bg-white/50 border border-white/90 rounded-3xl p-6 flex flex-col items-center text-center hover:bg-white/90 transition-all duration-300">
+
+                        <span data-lucide="wind" class="w-14 h-14 p-3 bg-slate-100 text-slate-500 rounded-2xl mb-4"
+                            aria-hidden="true"></span>
+
+                        <p class="text-sm text-muted">Vent</p>
+
+                        <p id="wind" class="text-4xl font-semibold tracking-tight mt-2">
+                            -- km/h
+                        </p>
+
+                    </article>
+
+
+                    <!-- Précipitations -->
+                    <article
+                        class="bg-white/50 border border-white/90 rounded-3xl p-6 flex flex-col items-center text-center hover:bg-white/90 transition-all duration-300">
+
+                        <span data-lucide="cloud-rain"
+                            class="w-14 h-14 p-3 bg-blue-100/70 text-blue-500 rounded-2xl mb-4"
+                            aria-hidden="true"></span>
+
+                        <p class="text-sm text-muted">Précipitations</p>
+
+                        <p id="rain" class="text-4xl font-semibold tracking-tight mt-2">
+                            -- mm
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Conseil -->
+                <div class="flex items-start gap-4 bg-accent/60 border border-white/70 rounded-2xl p-5 mt-5">
+
+                    <span data-lucide="sprout" class="w-10 h-10 p-2 bg-white/60 rounded-xl text-secondary shrink-0"
+                        aria-hidden="true"></span>
+
+                    <div>
+
+                        <h3 class="font-semibold">
+                            Conseil d'entretien
+                        </h3>
+
+                        <p id="weather-advice" class="text-sm text-secondary mt-1" aria-live="polite">
+                            En attente des données météo.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Inventaire -->
+        <section id="inventaire" class="mt-12 scroll-mt-40">
+
+            <h2 class="text-3xl font-semibold tracking-tight">
+                Inventaire des plantes
+            </h2>
+
+            <p class="text-muted mt-2">
+                Gérez et organisez les plantes de votre pépinière.
+            </p>
+
+
+            <!-- Recherche, filtre et tri -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+
+                <!-- Recherche -->
+                <div class="relative">
+
+                    <span data-lucide="search"
+                        class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none"
+                        aria-hidden="true"></span>
+
+                    <input type="search" id="search" aria-label="Rechercher une plante"
+                        placeholder="Rechercher une plante..."
+                        class="w-full bg-white/65 backdrop-blur-xl border border-white/90 rounded-2xl pl-12 pr-4 py-4 text-sm shadow-sm hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all duration-300">
+
+                </div>
+
+
+                <!-- Filtrage -->
+                <div class="relative">
+
+                    <span data-lucide="filter"
+                        class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none"
+                        aria-hidden="true"></span>
+
+                    <select id="category-filter" aria-label="Filtrer par catégorie"
+                        class="w-full bg-white/65 backdrop-blur-xl border border-white/90 rounded-2xl pl-12 pr-10 py-4 text-sm shadow-sm appearance-none cursor-pointer hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all duration-300">
+
+                        <option value="all">Toutes les catégories</option>
+
+                    </select>
+
+                    <span data-lucide="chevron-down"
+                        class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none"
+                        aria-hidden="true"></span>
+
+                </div>
+
+
+                <!-- Tri -->
+                <div class="relative">
+
+                    <span data-lucide="arrow-up-down"
+                        class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none"
+                        aria-hidden="true"></span>
+
+                    <select id="sort" aria-label="Trier les plantes"
+                        class="w-full bg-white/65 backdrop-blur-xl border border-white/90 rounded-2xl pl-12 pr-10 py-4 text-sm shadow-sm appearance-none cursor-pointer hover:bg-white/90 focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all duration-300">
+
+                        <option value="default">Trier par</option>
+                        <option value="name-asc">Nom : A-Z</option>
+                        <option value="name-desc">Nom : Z-A</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="stock-asc">Stock croissant</option>
+                        <option value="stock-desc">Stock décroissant</option>
+
+                    </select>
+
+                    <span data-lucide="chevron-down"
+                        class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none"
+                        aria-hidden="true"></span>
+
+                </div>
+
+            </div>
+
+
+            <p id="results-count" class="text-muted text-sm mt-6" aria-live="polite">
+                0 plante trouvée
+            </p>
+
+
+            <!-- Grille des plantes -->
+            <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-4">
+
+                <!-- Card statique -->
+                <article
+                    class="bg-white/65 backdrop-blur-xl border border-white/90 rounded-[28px] p-3 shadow-sm hover:bg-white/90 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+
+                    <div class="relative overflow-hidden rounded-2xl">
+
+                        <img src="./assets/monstera.jpg" alt="Plante Monstera"
+                            class="w-full h-48 object-cover bg-accent/40">
+
+                        <span
+                            class="absolute top-3 right-3 flex items-center gap-1 bg-white/85 backdrop-blur-md text-red-600 text-xs font-medium px-3 py-2 rounded-full shadow-sm">
+
+                            <span data-lucide="alert-triangle" class="w-3 h-3" aria-hidden="true"></span>
+
+                            Stock critique
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="p-3">
+
+                        <span
+                            class="inline-block text-xs font-medium text-secondary bg-accent/60 px-3 py-1 rounded-full">
+                            Plante d'intérieur
+                        </span>
+
+                        <h3 class="text-xl font-semibold tracking-tight mt-3">
+                            Monstera
+                        </h3>
+
+                        <p class="text-sm text-muted italic mt-1">
+                            Monstera deliciosa
+                        </p>
+
+                        <div class="mt-5 space-y-3 text-sm text-muted">
+
+                            <p class="flex items-center gap-2">
+
+                                <span data-lucide="sun" class="w-4 h-4 text-amber-600" aria-hidden="true"></span>
+
+                                Exposition : Mi-ombre
+
+                            </p>
+
+                            <p class="flex items-center gap-2">
+
+                                <span data-lucide="package" class="w-4 h-4" aria-hidden="true"></span>
+
+                                Stock : 4 unités
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="flex items-center justify-between gap-2 border-t border-primary/10 mt-5 pt-4">
+
+                            <p class="text-2xl font-semibold tracking-tight text-secondary">
+                                85 DH
+                            </p>
+
+                            <div class="flex gap-2">
+
+                                <button type="button" aria-label="Modifier Monstera" title="Modifier"
+                                    class="bg-white/80 border border-white rounded-full p-3 text-secondary cursor-pointer hover:bg-accent shadow-sm transition-all duration-300 active:scale-95">
+
+                                    <span data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></span>
+
+                                </button>
+
+                                <button type="button" aria-label="Supprimer Monstera" title="Supprimer"
+                                    class="bg-white/80 border border-white rounded-full p-3 text-red-600 cursor-pointer hover:bg-red-100 shadow-sm transition-all duration-300 active:scale-95">
+
+                                    <span data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="px-6 pb-6 mt-10">
+
+        <div
+            class="max-w-7xl mx-auto bg-white/50 backdrop-blur-xl border border-white/90 rounded-3xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+
+            <a href="#" class="flex items-center gap-2 text-lg font-semibold tracking-tight">
+
+                <span data-lucide="sprout" class="w-5 h-5 text-secondary" aria-hidden="true"></span>
+
+                FloraDesk
+
+            </a>
+
+            <p class="text-sm text-muted text-center">
+                Gestion de pépinière & météo agricole.
+            </p>
+
+            <p class="text-sm text-muted">
+                © 2026 FloraDesk
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Modal -->
+    <dialog id="plant-modal" aria-labelledby="modal-title"
+        class="m-auto w-[92%] max-w-xl max-h-[90vh] overflow-y-auto bg-white/95 backdrop-blur-2xl border border-white/90 rounded-[32px] p-6 sm:p-8 shadow-2xl backdrop:bg-primary/20 backdrop:backdrop-blur-md">
+
+        <!-- Modal header -->
+        <div class="flex items-start justify-between gap-4 mb-6 pb-5 border-b border-primary/10">
+
+            <div>
+
+                <span data-lucide="sprout" class="w-14 h-14 p-3 bg-accent/70 rounded-2xl text-secondary mb-4"
+                    aria-hidden="true"></span>
+
+                <h2 id="modal-title" class="text-3xl font-semibold tracking-tight">
+                    Ajouter une plante
+                </h2>
+
+                <p class="text-sm text-muted mt-2">
+                    Renseignez les informations de la plante.
+                </p>
+
+            </div>
+
+            <button id="close-modal" type="button" aria-label="Fermer"
+                class="bg-primary/5 p-3 rounded-full text-muted cursor-pointer hover:bg-red-50 hover:text-red-600 transition-all duration-300">
+
+                <span data-lucide="x" class="w-5 h-5" aria-hidden="true"></span>
+
+            </button>
+
+        </div>
+
+
+        <!-- Formulaire -->
+        <form id="plant-form" class="space-y-4">
+
+            <div>
+
+                <label for="plant-name" class="block mb-2">
+                    Nom commun
+                </label>
+
+                <input id="plant-name" type="text" placeholder="Ex. Monstera" class="field" required>
+
+            </div>
+
+
+            <div>
+
+                <label for="scientific-name" class="block mb-2">
+                    Nom scientifique
+                </label>
+
+                <input id="scientific-name" type="text" placeholder="Ex. Monstera deliciosa" class="field" required>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+
+                    <label for="plant-category" class="block mb-2">
+                        Catégorie
+                    </label>
+
+                    <select id="plant-category" class="field" required>
+
+                        <option value="">Sélectionner</option>
+                        <option>Plante d'intérieur</option>
+                        <option>Aromatique</option>
+                        <option>Arbre fruitier</option>
+                        <option>Succulente</option>
+                        <option>Plante ornementale</option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label for="plant-exposure" class="block mb-2">
+                        Exposition
+                    </label>
+
+                    <select id="plant-exposure" class="field" required>
+
+                        <option value="">Sélectionner</option>
+                        <option>Plein soleil</option>
+                        <option>Mi-ombre</option>
+                        <option>Ombre</option>
+                        <option>Lumière indirecte</option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label for="plant-quantity" class="block mb-2">
+                        Quantité
+                    </label>
+
+                    <input id="plant-quantity" type="number" min="0" step="1" placeholder="0" class="field" required>
+
+                </div>
+
+
+                <div>
+
+                    <label for="plant-price" class="block mb-2">
+                        Prix unitaire (DH)
+                    </label>
+
+                    <input id="plant-price" type="number" min="0.01" step="0.01" placeholder="0.00" class="field"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <label for="plant-image" class="block mb-2">
+                    URL de l'image (optionnelle)
+                </label>
+
+                <div class="relative">
+
+                    <span data-lucide="link"
+                        class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none"
+                        aria-hidden="true"></span>
+
+                    <input id="plant-image" type="url" placeholder="https://..." class="field pl-11">
+
+                </div>
+
+            </div>
+
+
+            <!-- Modal buttons -->
+            <div class="flex flex-wrap justify-end gap-3 pt-5 border-t border-primary/10">
+
+                <button id="cancel-modal" type="button"
+                    class="bg-primary/5 px-6 py-3 rounded-full text-sm font-medium cursor-pointer hover:bg-primary/10 transition-all duration-300">
+
+                    Annuler
+
+                </button>
+
+                <button type="submit"
+                    class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full text-sm font-medium shadow-md cursor-pointer hover:bg-secondary hover:shadow-lg transition-all duration-300 active:scale-95">
+
+                    <span data-lucide="check" class="w-5 h-5" aria-hidden="true"></span>
+
+                    Enregistrer
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+    <script type="module" src="./src/main.js"></script>
+
+</body>
+
+</html>
