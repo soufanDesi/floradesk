@@ -542,7 +542,7 @@
 
 
         <!-- Formulaire -->
-        <form id="plant-form" class="space-y-4">
+        <form id="plant-form" class="space-y-4" novalidate>
 
             <div>
 
@@ -584,7 +584,7 @@
                         <option>Plante ornementale</option>
 
                     </select>
-
+                    <p id="plant-category-error" class="text-xs text-red-600 mt-1"></p>
                 </div>
 
 
@@ -603,7 +603,7 @@
                         <option>Lumière indirecte</option>
 
                     </select>
-
+                    <p id="plant-exposure-error" class="text-xs text-red-600 mt-1"></p>
                 </div>
 
 
@@ -614,7 +614,7 @@
                     </label>
 
                     <input id="plant-quantity" type="number" min="0" step="1" placeholder="0" class="field" required>
-
+                    <p id="plant-quantity-error" class="text-xs text-red-600 mt-1"></p>
                 </div>
 
 
@@ -626,7 +626,7 @@
 
                     <input id="plant-price" type="number" min="0.01" step="0.01" placeholder="0.00" class="field"
                         required>
-
+                    <p id="plant-price-error" class="text-xs text-red-600 mt-1"></p>
                 </div>
 
             </div>
@@ -645,7 +645,7 @@
                         aria-hidden="true"></span>
 
                     <input id="plant-image" type="url" placeholder="https://..." class="field pl-11">
-
+                    <p id="plant-image-error" class="text-xs text-red-600 mt-1"></p>
                 </div>
 
             </div>
