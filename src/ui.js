@@ -251,3 +251,22 @@ export function afficherErreurInput(input, message) {
 
     }
 }
+
+
+// pop notification
+export function afficherSucces(message) {
+
+    const success = document.querySelector("#success-message");
+    const text = document.querySelector("#success-text");
+
+    text.textContent = message;
+
+    success.classList.remove("hidden");
+
+    setTimeout(function () {
+
+        success.classList.add("hidden");
+
+    }, 3000);
+
+}

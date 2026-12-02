@@ -1,8 +1,8 @@
 import { getPlants } from "./api.js";
-import { afficherPlants, afficherKPIs, afficherChargement, afficherErreur, afficherErreurInput } from "./ui.js";
+import { afficherPlants, afficherKPIs, afficherChargement, afficherErreur, afficherErreurInput, afficherSucces } from "./ui.js";
 import { validerNom, validerSelect, validerPrix, validerQuantite, validerImage, validerFormulaire } from "./validation.js"
 
-const plants = [];
+let plants = [];
 
 const modal = document.querySelector("#plant-modal");
 const addPlant = document.querySelector("#add-plant");
@@ -123,6 +123,21 @@ function getFormData() {
 
     return donnees;
 }
+function createPlant(donnees) {
+
+    const plant = {
+        id: crypto.randomUUID(),
+        name: donnees.name,
+        scientificName: donnees.scientificName,
+        category: donnees.category,
+        exposition: donnees.exposition,
+        quantity: Number(donnees.quantity),
+        price: Number(donnees.price.replace(",", ".")),
+        image: donnees.image
+    };
+
+    return plant;
+}
 
 function afficherErreurs(erreurs) {
 
@@ -135,6 +150,8 @@ function afficherErreurs(erreurs) {
     afficherErreurInput(plantImage, erreurs.image);
 
 }
+
+
 plantForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -146,7 +163,17 @@ plantForm.addEventListener("submit", function (event) {
         return;
     }
 
-    console.log("Formulaire valide");
+    const nouvellePlante = createPlant(donnees);
+
+    plants = [...plants, nouvellePlante];
+
+    afficherPlants(plants);
+    afficherKPIs(plants);
+
+    plantForm.reset();
+    modal.close();
+
+    afficherSucces("Plante ajoutée avec succès.");
 })
 
 async function init() {
