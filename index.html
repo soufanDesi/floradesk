@@ -676,6 +676,47 @@
 
     </dialog>
 
+    <dialog id="delete-modal"
+        class="m-auto w-[90%] max-w-md rounded-[28px] bg-white p-6 shadow-xl backdrop:bg-primary/40 backdrop:backdrop-blur-sm">
+
+        <div class="flex flex-col items-center text-center gap-4">
+
+            <div class="bg-red-100 rounded-full p-4">
+                <span data-lucide="trash-2" class="w-8 h-8 text-red-600"></span>
+            </div>
+
+            <h2 class="text-xl font-semibold text-primary">
+                Supprimer cette plante ?
+            </h2>
+
+            <p class="text-sm text-muted">
+                Voulez-vous vraiment supprimer
+            </p>
+
+            <p id="delete-name" class="font-semibold text-primary"></p>
+
+            <p class="text-xs text-muted">
+                Cette action est irréversible.
+            </p>
+
+            <div class="flex gap-3 w-full mt-4">
+
+                <button id="cancel-delete" type="button"
+                    class="flex-1 border border-line rounded-xl p-3 cursor-pointer">
+                    Annuler
+                </button>
+
+                <button id="confirm-delete" type="button"
+                    class="flex-1 bg-red-600 text-white rounded-xl p-3 cursor-pointer hover:bg-red-700">
+                    Supprimer
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
 
     <!-- Scripts -->
     <script src="https://unpkg.com/lucide@0.468.0"></script>
