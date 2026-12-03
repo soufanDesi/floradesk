@@ -45,7 +45,8 @@ export function afficherKPIs(plants) {
 
     totalReferences.textContent = plants.length;
     totalStock.textContent = stock;
-    totalValue.textContent = `${value} DH`;
+    totalValue.textContent = new Intl.NumberFormat("fr-MA", { style: "currency", currency: "MAD" }).format(value);
+
 }
 
 

@@ -4,6 +4,7 @@ import { validerNom, validerSelect, validerPrix, validerQuantite, validerImage, 
 
 let plants = [];
 let deleteId = null;
+let editId = null;
 
 const modal = document.querySelector("#plant-modal");
 const addPlant = document.querySelector("#add-plant");
@@ -21,6 +22,11 @@ const plantImage = document.querySelector("#plant-image");
 const plantForm = document.querySelector("#plant-form");
 
 addPlant.addEventListener("click", function () {
+    editId = null;
+    plantForm.reset();
+
+    modalTitle.textContent = "Ajouter une plante";
+
     modal.showModal();
 });
 
@@ -152,7 +158,7 @@ function afficherErreurs(erreurs) {
 
 }
 
-
+//ajout
 plantForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -164,9 +170,27 @@ plantForm.addEventListener("submit", function (event) {
         return;
     }
 
-    const nouvellePlante = createPlant(donnees);
 
-    plants = [...plants, nouvellePlante];
+    if (editId === null) {
+        const nouvellePlante = createPlant(donnees);
+        plants = [...plants, nouvellePlante];
+
+    } else {
+
+        const index = plants.findIndex(function (plant) {
+
+            return plant.id === editId;
+
+        });
+
+        if (index === -1) {
+            return;
+        }
+
+        plants[index] = { ...plants[index], name: donnees.name, scientificName: donnees.scientificName, category: donnees.category, exposition: donnees.exposition, quantity: Number(donnees.quantity), price: Number(donnees.price.replace(",", ".")), image: donnees.image };
+
+    }
+
 
     afficherPlants(plants);
     afficherKPIs(plants);
@@ -174,7 +198,16 @@ plantForm.addEventListener("submit", function (event) {
     plantForm.reset();
     modal.close();
 
-    afficherSucces("Plante ajoutée avec succès.");
+    if (editId === null) {
+
+        afficherSucces("Plante ajoutée avec succès.");
+
+    } else {
+
+        afficherSucces("Plante modifiée avec succès.");
+
+    }
+    editId = null;
 })
 
 
@@ -185,9 +218,20 @@ const deleteModal = document.querySelector("#delete-modal");
 const deleteName = document.querySelector("#delete-name");
 const cancelDelete = document.querySelector("#cancel-delete");
 const confirmDelete = document.querySelector("#confirm-delete");
+const modalTitle = document.querySelector("#modal-title");
 
+function remplirFormulaire(plant) {
 
-//delet
+    plantName.value = plant.name;
+    scientificName.value = plant.scientificName;
+    plantCategory.value = plant.category;
+    plantExposure.value = plant.exposition;
+    plantQuantity.value = plant.quantity;
+    plantPrice.value = plant.price;
+    plantImage.value = plant.image;
+
+}
+//delet and edite
 plantsGrid.addEventListener("click", function (event) {
 
     const button = event.target.closest("button");
@@ -207,30 +251,40 @@ plantsGrid.addEventListener("click", function (event) {
             return id === plant.id;
         });
 
+        if (!plant) {
+            return;
+        }
+
         deleteId = plant.id
 
         deleteName.textContent = plant.name;
 
         deleteModal.showModal();
 
-        confirmDelete.addEventListener("click", function () {
 
-            plants = plants.filter(function (plant) {
+    }
 
-                return plant.id !== deleteId;
+    if (button.dataset.action === "edit") {
 
-            });
+        const article = button.closest("article");
 
-            afficherPlants(plants);
-            afficherKPIs(plants);
+        const id = article.dataset.id;
 
-            deleteModal.close();
+        const plant = plants.find(function (plant) {
 
-            deleteId = null;
-
-            afficherSucces("Plante supprimée avec succès.");
+            return plant.id === id;
 
         });
+
+        if (!plant) {
+            return;
+        }
+
+        editId = plant.id;
+
+        remplirFormulaire(plant);
+        modalTitle.textContent = "Modifier une plante";
+        modal.showModal();
 
     }
 });
@@ -240,6 +294,26 @@ cancelDelete.addEventListener("click", function () {
     deleteModal.close();
 
 });
+
+confirmDelete.addEventListener("click", function () {
+
+    plants = plants.filter(function (plant) {
+
+        return plant.id !== deleteId;
+
+    });
+
+    afficherPlants(plants);
+    afficherKPIs(plants);
+
+    deleteModal.close();
+
+    deleteId = null;
+
+    afficherSucces("Plante supprimée avec succès.");
+
+});
+
 
 async function init() {
 
