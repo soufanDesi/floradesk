@@ -149,13 +149,23 @@ function createPlantCard(plant) {
 
 
 // afficher palnts
-export function afficherPlants(plants) {
+export function afficherPlants(plants, totalPlants = plants.length) {
 
     plantsGrid.replaceChildren();
     afficherNombreResultats(plants);
 
-    if (plants.length === 0) {
-        afficherEmptyState();
+     if (plants.length === 0) {
+
+        if (totalPlants === 0) {
+
+            afficherEmptyState();
+
+        } else {
+
+            afficherAucunResultat();
+
+        }
+
         return;
     }
 
@@ -234,6 +244,30 @@ function afficherEmptyState() {
     lucide.createIcons();
 }
 
+// message 0 result
+function afficherAucunResultat() {
+
+    plantsGrid.innerHTML = `
+        <div class="col-span-full flex flex-col items-center justify-center py-20 gap-4">
+
+            <div class="bg-accent/60 rounded-full p-6">
+                <span data-lucide="search-x" class="w-10 h-10 text-secondary"></span>
+            </div>
+
+            <h3 class="text-xl font-semibold text-primary">
+                Aucune plante trouvée
+            </h3>
+
+            <p class="text-sm text-muted text-center">
+                Modifiez votre recherche ou vos filtres.
+            </p>
+
+        </div>
+    `;
+
+    lucide.createIcons();
+
+}
 
 
 export function afficherErreurInput(input, message) {

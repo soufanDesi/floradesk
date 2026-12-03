@@ -329,7 +329,7 @@ function filtrerPlants() {
 
     const resultat = plants.filter(function (plant) {
 
-        return plant.name.toLowerCase().includes(recherche) && (category === "all" || plant.category === category);
+        return (plant.name.toLowerCase().includes(recherche) || plant.scientificName.toLowerCase().includes(recherche)) && (category === "all" || plant.category === category);
 
     });
 
@@ -393,8 +393,7 @@ function filtrerPlants() {
 
     }
 
-    
-    afficherPlants(resultat);
+    afficherPlants(resultat, plants.length);
 
 }
 
