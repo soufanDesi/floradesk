@@ -192,7 +192,7 @@ plantForm.addEventListener("submit", function (event) {
     }
 
 
-    afficherPlants(plants);
+    filtrerPlants();
     afficherKPIs(plants);
 
     plantForm.reset();
@@ -303,7 +303,7 @@ confirmDelete.addEventListener("click", function () {
 
     });
 
-    afficherPlants(plants);
+    filtrerPlants()
     afficherKPIs(plants);
 
     deleteModal.close();
@@ -313,6 +313,109 @@ confirmDelete.addEventListener("click", function () {
     afficherSucces("Plante supprimée avec succès.");
 
 });
+
+
+
+const search = document.querySelector("#search");
+const categoryFilter = document.querySelector("#category-filter");
+const sort = document.querySelector("#sort");
+
+// search , filter , tri...
+function filtrerPlants() {
+
+    const recherche = search.value.trim().toLowerCase();
+    const category = categoryFilter.value;
+    const tri = sort.value;
+
+    const resultat = plants.filter(function (plant) {
+
+        return plant.name.toLowerCase().includes(recherche) && (category === "all" || plant.category === category);
+
+    });
+
+    if (tri === "price-asc") {
+
+        resultat.sort(function (a, b) {
+
+            return a.price - b.price;
+
+        });
+
+    }
+
+    if (tri === "price-desc") {
+
+        resultat.sort(function (a, b) {
+
+            return b.price - a.price;
+
+        });
+
+    }
+
+    if (tri === "stock-asc") {
+
+        resultat.sort(function (a, b) {
+
+            return a.quantity - b.quantity;
+
+        });
+
+    }
+
+    if (tri === "stock-desc") {
+
+        resultat.sort(function (a, b) {
+
+            return b.quantity - a.quantity;
+
+        });
+
+    }
+
+    if (tri === "name-asc") {
+
+        resultat.sort(function (a, b) {
+
+            return a.name.localeCompare(b.name);
+
+        });
+
+    }
+
+    if (tri === "name-desc") {
+
+        resultat.sort(function (a, b) {
+
+            return b.name.localeCompare(a.name);
+
+        });
+
+    }
+
+    
+    afficherPlants(resultat);
+
+}
+
+search.addEventListener("input", function () {
+
+    filtrerPlants();
+
+});
+
+categoryFilter.addEventListener("change", function () {
+
+    filtrerPlants();
+
+});
+
+sort.addEventListener("change", function () {
+
+    filtrerPlants();
+
+});
+
 
 
 async function init() {
