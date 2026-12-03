@@ -1040,6 +1040,9 @@
     transform: translateY(0);
   }
 }
+.field-error {
+  border-color: var(--color-red-500);
+}
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;
