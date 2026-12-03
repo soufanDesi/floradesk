@@ -1,7 +1,8 @@
 const regexNom = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/;
 const regexQuantite = /^\d+$/;
 const regexPrix = /^\d+([.,]\d{1,2})?$/;
-const regexImage = /^https?:\/\/\S+\.(jpe?g|png|webp|gif|svg)$/i;
+const regexImage =  /^https?:\/\/[^\s]+$/i;;
+// /^https?:\/\/\S+\.(jpe?g|png|webp|gif|svg)$/i;
 
 export function validerNom(nom) {
 
