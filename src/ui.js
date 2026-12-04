@@ -88,6 +88,11 @@ function createPlantCard(plant) {
                     <span class="plant-stock"></span>
                 </p>
 
+                <p class="flex items-center gap-2">
+                    <span data-lucide="droplets" class="w-4 h-4 text-blue-500" aria-hidden="true"></span>
+                    <span class="plant-watering"></span>
+                </p>
+
             </div>
 
             <div class="flex items-center justify-between gap-2 border-t border-primary/10 mt-5 pt-4">
@@ -140,6 +145,7 @@ function createPlantCard(plant) {
     article.querySelector(".plant-name").textContent = plant.name;
     article.querySelector(".scientific-name").textContent = plant.scientificName;
     article.querySelector(".plant-exposition").textContent = `Exposition : ${plant.exposition}`;
+    article.querySelector(".plant-watering").textContent = `Arrosage : ${plant.watering}`;
     article.querySelector(".plant-stock").textContent = `Stock : ${plant.quantity} unités`;
     article.querySelector(".plant-price").textContent = `${plant.price} DH`;
 
@@ -154,7 +160,7 @@ export function afficherPlants(plants, totalPlants = plants.length) {
     plantsGrid.replaceChildren();
     afficherNombreResultats(plants);
 
-     if (plants.length === 0) {
+    if (plants.length === 0) {
 
         if (totalPlants === 0) {
 
