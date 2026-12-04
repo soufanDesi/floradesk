@@ -1,7 +1,7 @@
 const regexNom = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/;
 const regexQuantite = /^\d+$/;
 const regexPrix = /^\d+([.,]\d{1,2})?$/;
-const regexImage =  /^https?:\/\/[^\s]+$/i;;
+const regexImage = /^https?:\/\/[^\s]+$/i;;
 // /^https?:\/\/\S+\.(jpe?g|png|webp|gif|svg)$/i;
 
 export function validerNom(nom) {
@@ -77,6 +77,7 @@ export function validerFormulaire(donnees) {
         scientificName: validerNom(donnees.scientificName),
         category: validerSelect(donnees.category),
         exposition: validerSelect(donnees.exposition),
+        watering: validerSelect(donnees.watering),
         quantity: validerQuantite(donnees.quantity),
         price: validerPrix(donnees.price),
         image: validerImage(donnees.image)

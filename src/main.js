@@ -15,6 +15,7 @@ const plantName = document.querySelector("#plant-name");
 const scientificName = document.querySelector("#scientific-name");
 const plantCategory = document.querySelector("#plant-category");
 const plantExposure = document.querySelector("#plant-exposure");
+const plantWatering = document.querySelector("#plant-watering");
 const plantQuantity = document.querySelector("#plant-quantity");
 const plantPrice = document.querySelector("#plant-price");
 const plantImage = document.querySelector("#plant-image");
@@ -88,6 +89,16 @@ plantExposure.addEventListener("blur", function () {
     afficherErreurInput(plantExposure, erreur);
 })
 
+// validation watering
+plantWatering.addEventListener("blur", function () {
+
+    const watering = plantWatering.value;
+
+    const erreur = validerSelect(watering);
+
+    afficherErreurInput(plantWatering, erreur);
+
+});
 
 // vvalidation quantity
 plantQuantity.addEventListener("blur", function () {
@@ -123,6 +134,7 @@ function getFormData() {
         scientificName: scientificName.value.trim(),
         category: plantCategory.value.trim(),
         exposition: plantExposure.value.trim(),
+        watering: plantWatering.value.trim(),
         quantity: plantQuantity.value.trim(),
         price: plantPrice.value.trim(),
         image: plantImage.value.trim()
@@ -138,6 +150,7 @@ function createPlant(donnees) {
         scientificName: donnees.scientificName,
         category: donnees.category,
         exposition: donnees.exposition,
+        watering: donnees.watering,
         quantity: Number(donnees.quantity),
         price: Number(donnees.price.replace(",", ".")),
         image: donnees.image
@@ -152,6 +165,7 @@ function afficherErreurs(erreurs) {
     afficherErreurInput(scientificName, erreurs.scientificName);
     afficherErreurInput(plantCategory, erreurs.category);
     afficherErreurInput(plantExposure, erreurs.exposition);
+    afficherErreurInput(plantWatering, erreurs.watering);
     afficherErreurInput(plantQuantity, erreurs.quantity);
     afficherErreurInput(plantPrice, erreurs.price);
     afficherErreurInput(plantImage, erreurs.image);
@@ -166,7 +180,7 @@ plantForm.addEventListener("submit", function (event) {
     const erreurs = validerFormulaire(donnees);
     afficherErreurs(erreurs);
 
-    if (erreurs.name !== "" || erreurs.scientificName !== "" || erreurs.category !== "" || erreurs.exposition !== "" || erreurs.quantity !== "" || erreurs.price !== "" || erreurs.image !== "") {
+    if (erreurs.name !== "" || erreurs.scientificName !== "" || erreurs.category !== "" || erreurs.exposition !== "" || erreurs.quantity !== "" || erreurs.price !== "" || erreurs.image !== "" || erreurs.watering !== "") {
         return;
     }
 
@@ -187,7 +201,7 @@ plantForm.addEventListener("submit", function (event) {
             return;
         }
 
-        plants[index] = { ...plants[index], name: donnees.name, scientificName: donnees.scientificName, category: donnees.category, exposition: donnees.exposition, quantity: Number(donnees.quantity), price: Number(donnees.price.replace(",", ".")), image: donnees.image };
+        plants[index] = { ...plants[index], name: donnees.name, scientificName: donnees.scientificName, category: donnees.category, exposition: donnees.exposition, watering: donnees.watering, quantity: Number(donnees.quantity), price: Number(donnees.price.replace(",", ".")), image: donnees.image };
 
     }
 
@@ -226,6 +240,7 @@ function remplirFormulaire(plant) {
     scientificName.value = plant.scientificName;
     plantCategory.value = plant.category;
     plantExposure.value = plant.exposition;
+    plantWatering.value = plant.watering;
     plantQuantity.value = plant.quantity;
     plantPrice.value = plant.price;
     plantImage.value = plant.image;
