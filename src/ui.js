@@ -311,3 +311,113 @@ export function afficherSucces(message) {
     }, 3000);
 
 }
+
+
+function getConseil(weather) {
+
+    if (weather.temperature_2m >= 30) {
+
+        return "Arrosez les plantes tôt le matin ou en soirée.";
+
+    } else if (weather.wind_speed_10m >= 40) {
+
+        return "Protégez les plantes fragiles du vent.";
+
+    } else if (weather.precipitation > 0) {
+
+        return "Vérifiez l'humidité du sol avant d'arroser.";
+
+    } else if (weather.temperature_2m <= 5) {
+
+        return "Protégez les plantes sensibles au froid.";
+
+    } else {
+
+        return "Conditions favorables à l'entretien des plantes.";
+
+    }
+
+}
+
+const temperature = document.querySelector("#temperature");
+const wind = document.querySelector("#wind");
+const rain = document.querySelector("#rain");
+
+const weatherTitle = document.querySelector("#weather-title");
+const weatherAdvice = document.querySelector("#weather-advice");
+const weatherBox = document.querySelector("#weather-box");
+
+//affiche meteo
+export function afficherMeteo(weather) {
+
+    temperature.textContent = `${weather.temperature_2m} °C`;
+
+    wind.textContent = `${weather.wind_speed_10m} km/h`;
+
+    rain.textContent = `${weather.precipitation} mm`;
+
+    weatherTitle.textContent = "Conseil d'entretien";
+
+    weatherBox.classList.remove("bg-red-100");
+    weatherBox.classList.add("bg-accent/60");
+
+    weatherAdvice.classList.remove("text-red-600");
+    weatherAdvice.classList.add("text-secondary");
+
+    weatherTitle.classList.remove("text-red-600");
+
+    const conseil = getConseil(weather);
+    weatherAdvice.textContent = conseil;
+
+    temperature.classList.remove("animate-pulse");
+    wind.classList.remove("animate-pulse");
+    rain.classList.remove("animate-pulse");
+
+}
+
+
+export function afficherErreurMeteo(message) {
+
+    temperature.textContent = "-- °C";
+    wind.textContent = "-- km/h";
+    rain.textContent = "-- mm";
+
+    weatherTitle.textContent = "Erreur météo";
+    weatherAdvice.textContent = message;
+
+    weatherBox.classList.remove("bg-accent/60");
+    weatherBox.classList.add("bg-red-100");
+
+    weatherAdvice.classList.remove("text-secondary");
+    weatherAdvice.classList.add("text-red-600");
+
+    weatherTitle.classList.add("text-red-600");
+
+    temperature.classList.remove("animate-pulse");
+    wind.classList.remove("animate-pulse");
+    rain.classList.remove("animate-pulse");
+
+}
+
+export function afficherChargementMeteo() {
+
+    temperature.textContent = "-- °C";
+    wind.textContent = "-- km/h";
+    rain.textContent = "-- mm";
+
+    temperature.classList.add("animate-pulse");
+    wind.classList.add("animate-pulse");
+    rain.classList.add("animate-pulse");
+
+    weatherTitle.textContent = "Chargement";
+    weatherAdvice.textContent = "Chargement de la météo...";
+
+    weatherBox.classList.remove("bg-red-100");
+    weatherBox.classList.add("bg-accent/60");
+
+    weatherAdvice.classList.remove("text-red-600");
+    weatherAdvice.classList.add("text-secondary");
+
+    weatherTitle.classList.remove("text-red-600");
+
+}

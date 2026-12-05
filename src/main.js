@@ -1,5 +1,5 @@
-import { getPlants } from "./api.js";
-import { afficherPlants, afficherKPIs, afficherChargement, afficherErreur, afficherErreurInput, afficherSucces } from "./ui.js";
+import { getPlants, getCoordinates, getWeather } from "./api.js";
+import { afficherPlants, afficherKPIs, afficherChargement, afficherErreur, afficherErreurInput, afficherSucces, afficherMeteo, afficherErreurMeteo, afficherChargementMeteo } from "./ui.js";
 import { validerNom, validerSelect, validerPrix, validerQuantite, validerImage, validerFormulaire } from "./validation.js"
 
 let plants = [];
@@ -459,3 +459,32 @@ async function init() {
 init();
 
 
+const city = document.querySelector("#city");
+
+async function chargerMeteo() {
+
+    const ville = city.value;
+    afficherChargementMeteo();
+    try {
+
+        const coordinates = await getCoordinates(ville);
+
+        const weather = await getWeather(coordinates.latitude, coordinates.longitude);
+
+        afficherMeteo(weather);
+
+    } catch (error) {
+
+        afficherErreurMeteo(error.message);
+
+    }
+
+}
+
+chargerMeteo();
+
+city.addEventListener("change", function () {
+
+    chargerMeteo();
+
+});
