@@ -214,7 +214,6 @@
                             <option value="Nador">Nador</option>
                             <option value="Youssoufia">Youssoufia</option>
                             <option value="Berkane">Berkane</option>
-                            <option value="testError">testError</option>
 
                         </select>
 
@@ -278,7 +277,8 @@
 
 
                 <!-- Conseil -->
-                <div id="weather-box" class="flex items-start gap-4 bg-accent/60 border border-white/70 rounded-2xl p-5 mt-5">
+                <div id="weather-box"
+                    class="flex items-start gap-4 bg-accent/60 border border-white/70 rounded-2xl p-5 mt-5">
 
                     <span data-lucide="sprout" class="w-10 h-10 p-2 bg-white/60 rounded-xl text-secondary shrink-0"
                         aria-hidden="true"></span>
@@ -556,7 +556,8 @@
                     Nom commun
                 </label>
 
-                <input id="plant-name" type="text" placeholder="Ex. Monstera" class="field" required>
+                <input id="plant-name" type="text" placeholder="Ex. Monstera" class="field"
+                    aria-describedby="plant-name-error" required>
                 <p id="plant-name-error" class="text-xs text-red-600 mt-1"></p>
             </div>
 
@@ -567,7 +568,8 @@
                     Nom scientifique
                 </label>
 
-                <input id="scientific-name" type="text" placeholder="Ex. Monstera deliciosa" class="field" required>
+                <input id="scientific-name" type="text" placeholder="Ex. Monstera deliciosa" class="field"
+                    aria-describedby="scientific-name-error" required>
                 <p id="scientific-name-error" class="text-xs text-red-600 mt-1"></p>
             </div>
 
@@ -580,7 +582,7 @@
                         Catégorie
                     </label>
 
-                    <select id="plant-category" class="field" required>
+                    <select id="plant-category" class="field" aria-describedby="plant-category-error" required>
 
                         <option value="">Sélectionner</option>
                         <option>Plante d'intérieur</option>
@@ -600,7 +602,7 @@
                         Exposition
                     </label>
 
-                    <select id="plant-exposure" class="field" required>
+                    <select id="plant-exposure" class="field" aria-describedby="plant-exposure-error" required>
 
                         <option value="">Sélectionner</option>
                         <option>Plein soleil</option>
@@ -615,7 +617,7 @@
                 <div>
                     <label for="plant-watering">Arrosage</label>
 
-                    <select id="plant-watering" class="field" required>
+                    <select id="plant-watering" class="field" aria-describedby="plant-watering-error" required>
                         <option value="">Choisir un arrosage</option>
                         <option>Fréquent</option>
                         <option>Modéré</option>
@@ -631,7 +633,8 @@
                         Quantité
                     </label>
 
-                    <input id="plant-quantity" type="number" min="0" step="1" placeholder="0" class="field" required>
+                    <input id="plant-quantity" type="number" min="0" step="1" placeholder="0" class="field"
+                        aria-describedby="plant-quantity-error" required>
                     <p id="plant-quantity-error" class="text-xs text-red-600 mt-1"></p>
                 </div>
 
@@ -643,7 +646,7 @@
                     </label>
 
                     <input id="plant-price" type="number" min="0.01" step="0.01" placeholder="0.00" class="field"
-                        required>
+                        aria-describedby="plant-price-error" required>
                     <p id="plant-price-error" class="text-xs text-red-600 mt-1"></p>
                 </div>
 
@@ -662,7 +665,8 @@
                         class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none"
                         aria-hidden="true"></span>
 
-                    <input id="plant-image" type="url" placeholder="https://..." class="field pl-11">
+                    <input id="plant-image" type="url" placeholder="https://..." class="field pl-11"
+                        aria-describedby="plant-image-error">
                     <p id="plant-image-error" class="text-xs text-red-600 mt-1"></p>
                 </div>
 
@@ -694,7 +698,7 @@
 
     </dialog>
 
-    <dialog id="delete-modal"
+    <dialog id="delete-modal" aria-labelledby="delete-title"
         class="m-auto w-[90%] max-w-md rounded-[28px] bg-white p-6 shadow-xl backdrop:bg-primary/40 backdrop:backdrop-blur-sm">
 
         <div class="flex flex-col items-center text-center gap-4">
@@ -703,7 +707,7 @@
                 <span data-lucide="trash-2" class="w-8 h-8 text-red-600"></span>
             </div>
 
-            <h2 class="text-xl font-semibold text-primary">
+            <h2 id="delete-title" class="text-xl font-semibold text-primary">
                 Supprimer cette plante ?
             </h2>
 
