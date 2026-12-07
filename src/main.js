@@ -1,6 +1,7 @@
 import { getPlants, getCoordinates, getWeather } from "./api.js";
 import { afficherPlants, afficherKPIs, afficherChargement, afficherErreur, afficherErreurInput, afficherSucces, afficherMeteo, afficherErreurMeteo, afficherChargementMeteo } from "./ui.js";
 import { validerNom, validerSelect, validerPrix, validerQuantite, validerImage, validerFormulaire } from "./validation.js"
+import { savePlants, getSavedPlants, saveCity, getSavedCity } from "./storage.js";
 
 let plants = [];
 let deleteId = null;
@@ -205,6 +206,7 @@ plantForm.addEventListener("submit", function (event) {
 
     }
 
+    savePlants(plants);
 
     filtrerPlants();
     afficherKPIs(plants);
@@ -317,6 +319,8 @@ confirmDelete.addEventListener("click", function () {
         return plant.id !== deleteId;
 
     });
+
+    savePlants(plants);
 
     filtrerPlants()
     afficherKPIs(plants);
@@ -438,11 +442,18 @@ async function init() {
 
     try {
 
-        const data = await getPlants();
+        const savedPlants = getSavedPlants();
 
-        data.forEach(function (plant) {
-            plants.push(plant);
-        });
+        if (savedPlants === null) {
+
+            plants = await getPlants();
+            savePlants(plants);
+
+        } else {
+
+            plants = savedPlants;
+
+        }
 
         console.log(plants);
         afficherPlants(plants);
@@ -481,9 +492,19 @@ async function chargerMeteo() {
 
 }
 
+const savedCity = getSavedCity();
+
+if (savedCity !== null) {
+
+    city.value = savedCity;
+
+}
+
 chargerMeteo();
 
 city.addEventListener("change", function () {
+
+    saveCity(city.value);
 
     chargerMeteo();
 
