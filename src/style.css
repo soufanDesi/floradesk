@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #163C2D;
+    --color-secondary: #256143;
+    --color-accent: #D9EDC9;
+    --color-ground: #F5F7F3;
+    --color-muted: #68776D;
+    --color-line: #DCE4DA;
+}
+
+.field {
+    @apply w-full bg-ground/50 border border-line
+    rounded-xl px-4 py-3 text-sm text-primary
+    outline-none hover:border-secondary
+    focus:ring-2 focus:ring-secondary
+    focus:bg-white transition-all duration-200;
+}
+
+#plant-form label {
+    @apply text-sm font-medium text-primary;
+}
+
+
+#plant-modal[open] {
+    animation: modal-open 0.2s ease-out;
+}
+
+@keyframes modal-open {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.field-error {
+    @apply border-red-500;
+}
