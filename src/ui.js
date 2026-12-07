@@ -285,10 +285,12 @@ export function afficherErreurInput(input, message) {
     if (message !== "") {
 
         input.classList.add("field-error");
+        input.setAttribute("aria-invalid", "true");
 
     } else {
 
         input.classList.remove("field-error");
+        input.setAttribute("aria-invalid", "false");
 
     }
 }

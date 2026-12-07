@@ -53,7 +53,6 @@ plantName.addEventListener("blur", function () {
 
     const erreur = validerNom(nom);
 
-    console.log(erreur);
     afficherErreurInput(plantName, erreur);
 
 });
@@ -65,7 +64,6 @@ scientificName.addEventListener("blur", function () {
 
     const erreur = validerNom(nom);
 
-    console.log(erreur);
     afficherErreurInput(scientificName, erreur);
 
 });
@@ -455,14 +453,13 @@ async function init() {
 
         }
 
-        console.log(plants);
         afficherPlants(plants);
         afficherKPIs(plants);
 
     } catch (error) {
 
         afficherErreur(error.message)
-        console.log(error.message);
+        console.error(error.message);
 
     }
 
